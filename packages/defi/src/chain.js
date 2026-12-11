@@ -32,7 +32,6 @@ for (let i = 0; i < funcNames.length; i++) {
     };
 }
 
-
 const ChainClass = function ChainClass(object) {
     this.object = object;
 };

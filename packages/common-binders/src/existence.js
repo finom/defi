@@ -11,7 +11,6 @@ export default function existence(switcher = true) {
       if (!comment) {
         let commentText = tagName;
 
-
         if (id) {
           commentText += `#${id}`;
         }

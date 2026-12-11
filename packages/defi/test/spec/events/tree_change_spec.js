@@ -22,7 +22,6 @@ describe('Tree change events (internal feature)', () => {
         d.e = {};
         expect(handler).toHaveBeenCalledTimes(3);
 
-
         const c = obj.a.b.c;
         obj.a.b.c = makeObject('d.e');
         c.d = makeObject('e');

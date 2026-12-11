@@ -1,3 +1,5 @@
+const path = require('path');
+
 module.exports = {
   presets: [
     [
@@ -6,6 +8,6 @@ module.exports = {
     ],
   ],
   plugins: [
-    'babel-plugin-transform-es2015-modules-simple-commonjs', '@babel/plugin-transform-runtime',
+    path.join(__dirname, 'tools/babel-plugin-simple-commonjs.js'), '@babel/plugin-transform-runtime',
   ],
 };

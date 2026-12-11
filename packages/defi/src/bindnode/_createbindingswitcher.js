@@ -23,7 +23,6 @@ export default function createBindingSwitcher({
         let target; // an object to call bindNode
         let previousTarget; // an object to call unbindNode
 
-
         if (value && typeof value === 'object' && restPath) {
             // if rest path is given and new value is an object
             target = value;

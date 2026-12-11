@@ -47,7 +47,6 @@ describe('useChange', () => {
     expect(renderedTimes).toBe(2);
     expect(store.x.y).toBe(2);
 
-
     act(() => { result.current[1](2); });
 
     expect(result.current[0]).toBe(2);

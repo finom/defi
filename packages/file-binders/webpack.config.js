@@ -1,8 +1,8 @@
-
 const path = require('path');
 
 module.exports = {
   devtool: 'source-map',
+  target: ['web', 'es5'],
   entry: './src/index',
   output: {
     path: path.resolve(__dirname, '../../bundle'),

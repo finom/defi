@@ -203,7 +203,6 @@ describe('calc', () => {
             expect(obj.c).toEqual(firstCall ? 3 : 5);
         });
 
-
         addListener(obj, 'change:c', handler);
 
         // we'e going to handle the first call separately because debounceCalcOnInit is always true
@@ -246,7 +245,7 @@ describe('calc', () => {
         expect(handler).not.toHaveBeenCalled();
     });
 
-    it('allows to use promises via promiseCalc', async (done) => {
+    it('allows to use promises via promiseCalc', async () => {
         const obj = {
             a: 1,
             b: 2
@@ -263,11 +262,9 @@ describe('calc', () => {
         obj.b = 3;
         await delay(50);
         expect(obj.c).toEqual(6);
-
-        done();
     });
 
-    it('allows to use non-promises when promiseCalc=true', async (done) => {
+    it('allows to use non-promises when promiseCalc=true', async () => {
         const obj = {
             a: 1,
             b: 2
@@ -284,7 +281,5 @@ describe('calc', () => {
         obj.b = 3;
         await delay(50);
         expect(obj.c).toEqual(6);
-
-        done();
     });
 });

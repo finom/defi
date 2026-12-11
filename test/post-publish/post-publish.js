@@ -8,7 +8,6 @@ const { JSDOM } = require('jsdom');
 // eslint-disable-next-line import/no-unresolved
 const expect = require('expect.js');
 
-
 global.window = new JSDOM('<!doctype html><html><body><form><input name="a"></form></body></html>', {
   url: 'http://localhost',
 }).window;
@@ -35,7 +34,6 @@ const customRouter = new Router('custom');
 customRouter.subscribe(obj, '/a/');
 expect(customRouter.path).to.eql('/6/');
 expect(typeof initRouter === 'function');
-
 
 // check if binders are OK
 expect(typeof codemirrorBinder === 'function').to.be(true);

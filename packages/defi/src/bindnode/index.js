@@ -34,7 +34,6 @@ export default function bindNode(object, key, node, binder, eventOptions) {
         return object;
     }
 
-
     if (typeof key === 'object') {
         forOwn(key, (keyObjValue, keyObjKey) => {
             // binder means eventOptions
@@ -47,8 +46,11 @@ export default function bindNode(object, key, node, binder, eventOptions) {
             ) {
                 // this.bindNode({ key: { node: $(), binder } ) }, { on: 'evt' }, { silent: true });
                 bindNode(
-                    object, keyObjKey, keyObjValue.node,
-                    keyObjValue.binder || node, eventOptions
+                    object,
+                    keyObjKey,
+                    keyObjValue.node,
+                    keyObjValue.binder || node,
+                    eventOptions
                 );
             } else if (
                 keyObjValue
@@ -63,8 +65,11 @@ export default function bindNode(object, key, node, binder, eventOptions) {
                 // }] ) }, { on: 'evt' }, { silent: true });
                 forEach(keyObjValue, (keyObjValueItem) => {
                     bindNode(
-                        object, keyObjKey, keyObjValueItem.node,
-                        keyObjValueItem.binder || node, eventOptions
+                        object,
+                        keyObjKey,
+                        keyObjValueItem.node,
+                        keyObjValueItem.binder || node,
+                        eventOptions
                     );
                 });
             } else {

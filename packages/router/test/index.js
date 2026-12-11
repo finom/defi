@@ -9,6 +9,8 @@ global.window = new JSDOM('<!doctype html><html><body></body></html>', {
 }).window;
 
 jasmine.loadConfig({
+  // specs are compiled by babel-node, so load them with require
+  jsLoader: 'require',
   random: false,
   spec_dir: 'test/spec',
   spec_files: [

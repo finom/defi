@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const sourcePackage = require('../package');
+const sourcePackage = require('../package.json');
 
 const npmPackage = {};
 

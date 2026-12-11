@@ -9,7 +9,8 @@ global.window = new JSDOM('<!doctype html><html><body></body></html>', {
 
 global.document = global.window.document;
 
-global.navigator = global.window.navigator;
+// Node.js 21+ has a read-only global navigator
+Object.defineProperty(global, 'navigator', { value: global.window.navigator, configurable: true });
 
 global.document.createRange = () => ({
   setEnd() {},
@@ -23,6 +24,8 @@ global.document.createRange = () => ({
 });
 
 jasmine.loadConfig({
+  // specs are compiled by babel-node, so load them with require
+  jsLoader: 'require',
   spec_dir: 'test/spec',
   spec_files: [
     '**/**_spec.js',

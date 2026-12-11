@@ -7,7 +7,6 @@ export interface StoreSelector {
     (store: { [key: string]: unknown }): { [key: string]: unknown };
 }
 
-
 export default function useOn(
   storeSlice: { [key: string]: unknown } | StoreSelector,
   eventName: string,

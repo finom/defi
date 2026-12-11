@@ -7,10 +7,10 @@
   "scripts": {
     "test": "npm run node-cover && npm run check-coverage",
     "node-test": "BABEL_ENV=test babel-node test/node-test/jasmine.js",
-    "node-cover": "BABEL_ENV=test ../../node_modules/.bin/babel-node ../../node_modules/.bin/babel-istanbul cover test/node-test/jasmine.js",
-    "check-coverage": "../../node_modules/.bin/babel-istanbul check-coverage --lines 85",
-    "develop": "karma start test/karma-test/karma.conf.js",
-    "karma-test": "BABEL_ENV=test karma start test/karma-test/karma.conf.js --single-run --no-auto-watch --no-sandbox",
+    "node-cover": "BABEL_ENV=test ../../node_modules/.bin/c8 --reporter=lcov --reporter=text-summary ../../node_modules/.bin/babel-node test/node-test/jasmine.js",
+    "check-coverage": "../../node_modules/.bin/c8 check-coverage --lines 85",
+    "develop": "npm run watch-browser-test",
+    "browser-test": "node test/browser-test.mjs",
     "build": "../../node_modules/.bin/webpack --config ./webpack.config.js --mode production",
     "watch": "webpack --config ./webpack.config.js --watch --mode development",
     "watch-browser-test": "webpack --config test/webpack-test.config.js --watch --mode development",
@@ -31,6 +31,6 @@
   "homepage": "https://github.com/finom/defi#readme",
   "gitHead": "5d73b7d6892730283893fe296dea35cdef74f461",
   "dependencies": {
-    "@babel/runtime": "^7.10.2"
+    "@babel/runtime": "^7.29.0"
   }
 }

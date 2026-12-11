@@ -1,16 +1,12 @@
-const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
 const path = require('path');
 
 module.exports = {
   devtool: 'source-map',
+  target: ['web', 'es5'],
   entry: './src',
   externals: {
-    codemirror: {
-      root: 'CodeMirror',
-      commonjs2: 'codemirror',
-      commonjs: 'codemirror',
-      amd: 'codemirror',
-    },
+    // the bundle is a plain script, so CodeMirror comes from the global variable
+    codemirror: 'CodeMirror',
   },
   output: {
     path: path.resolve(__dirname, '../../bundle'),
@@ -22,12 +18,8 @@ module.exports = {
     rules: [
       {
         test: /\.js$/,
-        loaders: ['babel-loader'],
+        use: ['babel-loader'],
       },
     ],
   },
-
-  plugins: [
-    new UglifyJsPlugin(),
-  ],
 };

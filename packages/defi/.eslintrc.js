@@ -1,9 +1,13 @@
 module.exports = {
     root: true,
     extends: 'airbnb-base',
-    plugins: ['output-todo-comments'],
-    parser: 'babel-eslint',
+    parser: '@babel/eslint-parser',
     rules: {
+        // rules added in eslint-config-airbnb-base 15 that this code does not follow on purpose
+        'import/no-relative-packages': 0,
+        'no-constructor-return': 0,
+        'no-setter-return': 0,
+        'no-promise-executor-return': 0,
         indent: ['error', 4, { SwitchCase: 1 }],
         'no-var': 'error',
         'no-console': 'error',
@@ -25,7 +29,7 @@ module.exports = {
         'no-restricted-syntax': 0, // for..of is used at tests
         'no-multi-assign': 0, // allow x = y = z
         'prefer-destructuring': 0, // allow things like x = y[z]
-        'output-todo-comments/output-todo-comments': [
+        'no-warning-comments': [
             'warn', {
                 terms: ['todo'],
                 location: 'start'

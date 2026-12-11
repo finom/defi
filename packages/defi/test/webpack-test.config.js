@@ -28,7 +28,7 @@ module.exports = {
                 ],
                 use: ['babel-loader']
             },
-            // transpile and instrument only testing sources with babel-istanbul
+            // transpile testing sources with babel
             {
                 test: /\.js$/,
                 include: path.resolve('src/'),
@@ -37,8 +37,10 @@ module.exports = {
         ]
     },
     plugins: [
-        new CopyWebpackPlugin([{
-            from: path.resolve(__dirname, 'browser-test')
-        }])
+        new CopyWebpackPlugin({
+            patterns: [{
+                from: path.resolve(__dirname, 'browser-test')
+            }]
+        })
     ]
 };

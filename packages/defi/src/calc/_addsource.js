@@ -37,7 +37,6 @@ export default function addSource({
         }
     }
 
-
     if (exactKey) {
         // normal handler
         addListener(sourceObject, `_change:deps:${sourceKey}`, calcHandler);

@@ -121,7 +121,6 @@ describe('Bindings', () => {
         }, 50);
     });
 
-
     xit('should bind and use DOM events', () => {});
 
     xit('handle option setOnBind=true', () => {});

@@ -13,6 +13,8 @@ global.window = new JSDOM('<!doctype html><html><body></body></html>', {
 appModulePath.addPath(path.resolve(__dirname, '../..'));
 
 jasmine.loadConfig({
+    // specs are compiled by babel-node, so load them with require
+    jsLoader: 'require',
     spec_dir: 'test/spec',
     spec_files: [
         '**/*_spec.js'

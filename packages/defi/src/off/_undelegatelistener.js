@@ -55,7 +55,6 @@ export default function undelegateListener(object, givenPath, name, callback, in
             pathStr = path[0] || '';
         }
 
-
         const delegatedChangeEvtName = `_change:delegated:${key}`;
         if (allEvents[delegatedChangeEvtName]) {
             detatchDelegatedLogic({

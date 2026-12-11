@@ -2,6 +2,7 @@ const path = require('path');
 
 module.exports = {
   devtool: 'source-map',
+  target: ['web', 'es5'],
   entry: './src/index',
   optimization: { minimize: true },
   output: {

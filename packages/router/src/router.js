@@ -33,7 +33,6 @@ class Router {
     return this;
   }
 
-
   init() {
     if (this.initialized) {
       return this;

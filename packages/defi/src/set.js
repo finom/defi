@@ -132,7 +132,6 @@ export default function set(object, key, value, eventOptions) {
         }
     }
 
-
     if (isChanged) {
         // trigger common delegated events logic
         const changeDelegatedKeyEventName = `_change:delegated:${key}`;

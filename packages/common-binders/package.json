@@ -2,7 +2,7 @@
   "name": "common-binders",
   "version": "1.3.8",
   "scripts": {
-    "test": "../../node_modules/.bin/babel-node ../../node_modules/.bin/babel-istanbul cover test/index.js",
+    "test": "../../node_modules/.bin/c8 --reporter=lcov --reporter=text-summary ../../node_modules/.bin/babel-node test/index.js",
     "npm-compile": "babel src -d npm && cp package.json npm/package.json && cp README.md npm/README.md",
     "build": "webpack --mode=production"
   },

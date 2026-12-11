@@ -5,3 +5,5 @@ packages/*/coverage/**/*.js
 packages/*/npm/**/*.js
 packages/defi/test/browser-test/**/*.js
 packages/defi/test/karma-test/vendor-dom-libraries/**/*.js
+tools/babel-plugin-simple-commonjs.js
+packages/defi/bundle/**

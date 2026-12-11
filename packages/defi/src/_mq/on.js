@@ -25,7 +25,6 @@ function delegateHandler(evt, selector, handler) {
         matching += `${i === 0 ? '' : ','}${scopeSelector}${sel},${scopeSelector}${sel} *`;
     }
 
-
     this.setAttribute(randomID, randomID);
 
     if (is(evt.target, matching)) {
